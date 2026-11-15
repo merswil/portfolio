@@ -1,16 +1,24 @@
-## Hi there 👋
+# Mokete Merswil Akama
+**Junior Software Developer** | Java (Spring Boot) | Full-stack | Finland
 
-<!--
-**merswil/merswil** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+Junior software developer focused on backend services with Java and Spring Boot,
+with a strong interest in testing and clean, documented code.
 
-Here are some ideas to get you started:
+## Focus
+- **Working on:** core Java and object-oriented design
+- **Learning:** concurrency, PostgreSQL, security, Docker and CI/CD
+- **Open to:** open-source Java and Spring Boot collaboration
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## Skills
+Java Spring Boot, backend services, full-stack development, unit testing, database management,
+technical documentation, agile methods
+
+## Education
+- BSc Information Technology, University of Eastern Finland (UEF)
+- BSc Engineering, University of Buea, Cameroon
+
+## Languages
+English, Finnish, French
+
+## Contact
+[LinkedIn](https://www.linkedin.com/in/mokete-merswil-akama-0813772b8/)
