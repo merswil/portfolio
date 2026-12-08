@@ -321,10 +321,71 @@
   /* Photo tilt */
   .photo.tilt{transition:transform .15s ease-out;will-change:transform}
 
+
+  /* 3. Living network behind the top section */
+  .hero{position:relative}
+  .hero>.wrap{position:relative;z-index:1}
+  .net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  main,body>.wrap{position:relative;z-index:1}
+  .hero{background:color-mix(in srgb,var(--hero) 84%,transparent)!important}
+  section.alt{background:color-mix(in srgb,var(--band) 82%,transparent)!important}
+  .navbar{background:color-mix(in srgb,var(--hero) 88%,transparent)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+
+  /* Photo area: round photo in an orbit, with floating labels */
+  .photo-wrap{position:relative;width:100%;max-width:480px;aspect-ratio:1;justify-self:end;display:grid;place-items:center}
+  .photo-wrap .photo{position:relative;z-index:1;width:76%;max-width:none;aspect-ratio:1;border-radius:50%;border:8px solid var(--card);justify-self:auto;box-shadow:0 18px 40px rgba(31,46,69,.18)}
+  .orbit{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .orbit .ring{fill:none;stroke:var(--hero-line);stroke-width:1}
+  .orbit .ring.outer{stroke:color-mix(in srgb,var(--accent) 22%,transparent)}
+  .orbit .ring.dashed{stroke:color-mix(in srgb,var(--accent) 45%,transparent);stroke-dasharray:2 5;stroke-width:1.2}
+  .orbit .spoke{stroke:color-mix(in srgb,var(--accent) 35%,transparent);stroke-width:1}
+  .orbit .node{fill:var(--accent)}
+  .orbit .spin{transform-origin:100px 100px;animation:spin 60s linear infinite}
+  .chip{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:.45rem;padding:.45rem .95rem;border-radius:999px;background:var(--card);color:var(--ink);font-weight:700;font-size:.9rem;white-space:nowrap;box-shadow:0 8px 22px rgba(31,46,69,.14);border:1px solid var(--line);animation:bob 6s ease-in-out infinite}
+  .chip i{width:.6rem;height:.6rem;border-radius:50%;background:#1E9E62;box-shadow:0 0 0 4px color-mix(in srgb,#1E9E62 22%,transparent)}
+  .chip-a{top:9%;left:-3%}
+  .chip-b{top:50%;right:-6%;animation-delay:-2s}
+  .chip-c{bottom:8%;left:4%;animation-delay:-4s}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+  /* 4. Turning gears beside "How I work" */
+  .approach-head{display:flex;justify-content:space-between;align-items:center;gap:2rem}
+  .gears{width:clamp(130px,17vw,220px);height:auto;flex:none;overflow:visible}
+  .gears .g1{transform-origin:70px 80px;animation:spin 10s linear infinite}
+  .gears .g2{transform-origin:154px 80px;animation:spin 6.67s linear infinite reverse}
+  .gears .g3{transform-origin:206px 38px;animation:spin 5s linear infinite}
+  .gears .g1 path{fill:var(--accent)}
+  .gears .g2 path{fill:color-mix(in srgb,var(--accent) 60%,var(--bg))}
+  .gears .g3 path{fill:var(--muted)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* 6. Sliding tool ticker */
+  .ticker{width:100%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .track{display:flex;width:max-content;animation:slide 26s linear infinite}
+  .ticker:hover .track{animation-play-state:paused}
+  .track span{font-family:var(--serif);font-size:clamp(1.25rem,1.9vw,1.7rem);color:var(--ink);white-space:nowrap;display:inline-flex;align-items:center}
+  .track span::after{content:"";display:inline-block;width:.45rem;height:.45rem;border-radius:50%;background:var(--accent);opacity:.45;margin:0 2.4rem}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  /* 11. Flip cards for skills */
+  .skill.flip{perspective:900px;padding:0;background:none;border:0;box-shadow:none;min-height:13.5rem;cursor:pointer;outline-offset:4px}
+  .skill.flip:hover{transform:none;box-shadow:none}
+  .flip-in{position:relative;display:block;height:100%;min-height:13.5rem;transition:transform .7s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+  .skill.flip:hover .flip-in,.skill.flip:focus-visible .flip-in,.skill.flip.on .flip-in{transform:rotateY(180deg)}
+  .flip-front,.flip-back{position:absolute;inset:0;border-radius:24px;-webkit-backface-visibility:hidden;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;padding:1.4rem 1.5rem}
+  .flip-front{background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);align-items:center;text-align:center}
+  .flip-front h3{font-family:var(--serif);font-weight:600;font-size:1.45rem;color:var(--ink)!important;margin:0 0 .4rem}
+  .flip-hint{font-size:.9rem;color:var(--muted)}
+  .flip-back{background:var(--accent);color:var(--on-accent);transform:rotateY(180deg)}
+  .flip-back ul{list-style:none;margin:0;padding:0}
+  .flip-back li{padding:.2rem 0;font-weight:700}
+
   /* ---------- Smaller screens ---------- */
   @media (max-width:900px){
     .intro{grid-template-columns:1fr}
-    .photo{justify-self:start;max-width:240px;order:-1}
+    .photo-wrap{justify-self:center;max-width:300px;order:-1;margin:.5rem auto 0}
+    .chip{font-size:.78rem;padding:.35rem .75rem}
+    .chip-a{left:-2%}.chip-b{right:-2%}
     .facts{translate:none;margin-bottom:2.5rem}
     .facts div{border-right:0;border-bottom:1px solid var(--line)}
     .facts div:last-child{border-bottom:0}
@@ -333,6 +394,7 @@
     .tabpanel{grid-template-columns:1fr}
   }
   @media (max-width:520px){.pv-dsa{grid-template-columns:1fr}.pv-side{flex-direction:row;flex-wrap:wrap}}
+  @media (max-width:600px){.approach-head{align-items:flex-start}.gears{width:96px;margin-top:.4rem}}
   @media (max-width:760px){
     .menu-btn{display:inline-flex}
     nav{padding:.5rem 0;flex-wrap:wrap}
@@ -362,6 +424,13 @@
     .print-contact{display:block!important;margin-top:.5rem}
     .reveal>.wrap,.js .bi{opacity:1!important;transform:none!important}
     h2::after,.caret{display:none!important}
+    .net,.orbit,.chip,.gears,.ticker{display:none!important}
+    .stack-strip ul.sr-only{position:static!important;width:auto!important;height:auto!important;clip:auto!important;overflow:visible!important;white-space:normal!important;margin:0!important}
+    .skill.flip,.flip-in{min-height:0!important}
+    .flip-in{transform:none!important}
+    .flip-front,.flip-back{position:static!important;transform:none!important;background:#fff!important;color:#000!important;box-shadow:none!important;border:0!important;padding:.3rem 0!important;align-items:flex-start;text-align:left}
+    .flip-hint{display:none}
+    .skill.flip{border:1px solid #999!important;padding:.6rem 1rem!important;break-inside:avoid}
   }
   .print-contact{display:none}
 
@@ -370,6 +439,9 @@
     html{scroll-behavior:auto}*{transition:none!important;animation:none!important}
     .reveal>.wrap,.js .bi{opacity:1!important;transform:none!important}
     .reveal h2::after{transform:none!important}
+    .track{flex-wrap:wrap;width:auto;row-gap:.6rem}
+    .track .dup{display:none}
+    .ticker{-webkit-mask-image:none;mask-image:none}
   }
   @media (prefers-contrast:more){:root{--line:#5C6779;--hero-line:#5C6779;--muted:var(--text)}.btn{border-color:var(--ink)}}
   @media (forced-colors:active){.btn,.project,.skill,.edu li,.facts,.contact .inner{border:2px solid CanvasText}}
@@ -377,6 +449,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
+<canvas class="net" id="net" aria-hidden="true"></canvas>
 
 <header class="navbar">
   <div class="wrap">
@@ -442,7 +515,24 @@
           </div>
         </div>
         <!-- Photo: upload merswil.jpg to the same repository as this file -->
-        <img class="photo" id="photo" src="merswil.jpg" alt="Photo of Mokete Merswil Akama" width="520" height="520" decoding="async">
+        <div class="photo-wrap">
+          <svg class="orbit" viewBox="0 0 200 200" aria-hidden="true">
+            <circle class="ring outer" cx="100" cy="100" r="97"/>
+            <g class="spin">
+              <circle class="ring dashed" cx="100" cy="100" r="88"/>
+              <line class="spoke" x1="100" y1="12" x2="100" y2="30"/>
+              <line class="spoke" x1="176.2" y1="144" x2="160.6" y2="135"/>
+              <line class="spoke" x1="23.8" y1="144" x2="39.4" y2="135"/>
+              <circle class="node" cx="100" cy="12" r="4"/>
+              <circle class="node" cx="176.2" cy="144" r="4"/>
+              <circle class="node" cx="23.8" cy="144" r="4"/>
+            </g>
+          </svg>
+          <img class="photo" id="photo" src="merswil.jpg" alt="Photo of Mokete Merswil Akama" width="520" height="520" decoding="async">
+          <span class="chip chip-a" aria-hidden="true"><i></i>Open to work</span>
+          <span class="chip chip-b" aria-hidden="true">Java and backend</span>
+          <span class="chip chip-c" aria-hidden="true">Based in Finland</span>
+        </div>
       </div>
       <dl class="facts" aria-label="At a glance">
         <div><dt>Degree</dt><dd>BSc Computer Science, UEF</dd></div>
@@ -461,18 +551,31 @@
         <p>My first degree is in mechanical engineering, which taught me to work from requirements, plan for failure, and test before I trust. I learn by building complete projects and putting them online, and I'm now looking for a junior role where I can work on backend services with an experienced team.</p>
       </div>
       <div class="stack-strip">
-        <p>Tools I work with</p>
-        <ul aria-label="Tools I work with">
+        <p id="tools-h">Tools I work with</p>
+        <ul class="sr-only" aria-labelledby="tools-h">
           <li>Java</li><li>Spring Boot</li><li>JavaScript</li><li>Git</li><li>GitHub</li><li>IntelliJ IDEA</li>
         </ul>
+        <div class="ticker" aria-hidden="true"><div class="track">
+          <span>Java</span><span>Spring Boot</span><span>JavaScript</span><span>Git</span><span>GitHub</span><span>IntelliJ IDEA</span>
+          <span class="dup">Java</span><span class="dup">Spring Boot</span><span class="dup">JavaScript</span><span class="dup">Git</span><span class="dup">GitHub</span><span class="dup">IntelliJ IDEA</span>
+        </div></div>
       </div>
     </div>
   </section>
 
   <section id="approach" class="alt" aria-labelledby="approach-h">
     <div class="wrap">
-      <h2 id="approach-h">How I work</h2>
-      <p class="intro-text">The engineering habits I bring from my first degree to every piece of software.</p>
+      <div class="approach-head">
+        <div>
+          <h2 id="approach-h">How I work</h2>
+          <p class="intro-text">The engineering habits I bring from my first degree to every piece of software.</p>
+        </div>
+        <svg class="gears" id="gears" viewBox="0 0 250 140" aria-hidden="true">
+          <g class="g1"><path fill-rule="evenodd"/></g>
+          <g class="g2"><path fill-rule="evenodd"/></g>
+          <g class="g3"><path fill-rule="evenodd"/></g>
+        </svg>
+      </div>
       <ol class="steps">
         <li><h3>Understand</h3><p>Start from the requirements: what the software must do, for whom, and what could go wrong.</p></li>
         <li><h3>Build</h3><p>Work in small steps that each run, so there is always a working version to show.</p></li>
@@ -565,14 +668,14 @@
   <section id="skills" class="alt" aria-labelledby="skills-h">
     <div class="wrap">
       <h2 id="skills-h">Skills</h2>
-      <p class="intro-text">What I use in my coursework and projects, and what I'm learning next.</p>
+      <p class="intro-text">What I use in my coursework and projects, and what I'm learning next. Hover over a card, or tap it, to see the skills.</p>
       <!-- EDIT: adjust these lists to match your real level -->
       <div class="skills">
-        <div class="skill"><h3>Languages</h3><ul><li>Java</li><li>JavaScript</li><li>HTML and CSS</li></ul></div>
-        <div class="skill"><h3>Backend</h3><ul><li>Spring Boot</li><li>Unit testing</li><li>Database management</li></ul></div>
-        <div class="skill"><h3>Computer science</h3><ul><li>Data structures</li><li>Algorithms</li><li>Concurrency</li><li>Distributed systems</li></ul></div>
-        <div class="skill"><h3>Tools</h3><ul><li>Git and GitHub</li><li>IntelliJ IDEA</li><li>GitHub Pages</li></ul></div>
-        <div class="skill"><h3>Currently learning</h3><ul><li>PostgreSQL</li><li>Security</li><li>Docker</li><li>CI/CD</li></ul></div>
+        <div class="skill flip" tabindex="0"><div class="flip-in"><div class="flip-front"><h3>Languages</h3><span class="flip-hint">3 skills</span></div><div class="flip-back"><ul><li>Java</li><li>JavaScript</li><li>HTML and CSS</li></ul></div></div></div>
+        <div class="skill flip" tabindex="0"><div class="flip-in"><div class="flip-front"><h3>Backend</h3><span class="flip-hint">3 skills</span></div><div class="flip-back"><ul><li>Spring Boot</li><li>Unit testing</li><li>Database management</li></ul></div></div></div>
+        <div class="skill flip" tabindex="0"><div class="flip-in"><div class="flip-front"><h3>Computer science</h3><span class="flip-hint">4 skills</span></div><div class="flip-back"><ul><li>Data structures</li><li>Algorithms</li><li>Concurrency</li><li>Distributed systems</li></ul></div></div></div>
+        <div class="skill flip" tabindex="0"><div class="flip-in"><div class="flip-front"><h3>Tools</h3><span class="flip-hint">3 skills</span></div><div class="flip-back"><ul><li>Git and GitHub</li><li>IntelliJ IDEA</li><li>GitHub Pages</li></ul></div></div></div>
+        <div class="skill flip" tabindex="0"><div class="flip-in"><div class="flip-front"><h3>Currently learning</h3><span class="flip-hint">4 skills</span></div><div class="flip-back"><ul><li>PostgreSQL</li><li>Security</li><li>Docker</li><li>CI/CD</li></ul></div></div></div>
       </div>
     </div>
   </section>
@@ -840,6 +943,79 @@
     });
     photo.addEventListener("mouseleave",function(){photo.style.transform=""});
   }
+
+
+  /* 3. Living network: drifting dots that connect, with a "shortest route" lighting up now and then */
+  (function(){
+    var cv=document.getElementById("net");if(!cv||!cv.getContext)return;
+    var cx=cv.getContext("2d"),pts=[],W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2),rgb="47,74,120",lit=[],litT=0,running=false,visible=true;
+    function readColour(){
+      var c=getComputedStyle(root).getPropertyValue("--accent").trim();
+      var m=c.match(/^#([0-9a-f]{6})$/i);if(m){var v=parseInt(m[1],16);rgb=((v>>16)&255)+","+((v>>8)&255)+","+(v&255)}
+    }
+    function size(){
+      W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+      var want=Math.round(Math.min(80,Math.max(26,W*H/20000)));
+      while(pts.length<want)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3});
+      pts.length=want;
+    }
+    function pickPath(){
+      lit=[];var a=pts[Math.floor(Math.random()*pts.length)];lit.push(a);
+      for(var k=0;k<4;k++){var best=null,bd=1e9;pts.forEach(function(p){if(lit.indexOf(p)>-1)return;var d=Math.hypot(p.x-a.x,p.y-a.y);if(d<bd&&d>30){bd=d;best=p}});if(best){lit.push(best);a=best}}
+      litT=0;
+    }
+    function draw(){
+      cx.clearRect(0,0,W,H);
+      var R=Math.min(150,Math.max(100,W/10));
+      for(var a=0;a<pts.length;a++)for(var b=a+1;b<pts.length;b++){
+        var d=Math.hypot(pts[a].x-pts[b].x,pts[a].y-pts[b].y);
+        if(d<R){cx.strokeStyle="rgba("+rgb+","+(0.17*(1-d/R)).toFixed(3)+")";cx.lineWidth=1;cx.beginPath();cx.moveTo(pts[a].x,pts[a].y);cx.lineTo(pts[b].x,pts[b].y);cx.stroke()}
+      }
+      var shown=Math.min(lit.length-1,Math.floor(litT/20)),fade=litT>190?Math.max(0,1-(litT-190)/40):1;
+      if(lit.length>1&&shown>0){cx.strokeStyle="rgba("+rgb+","+(0.5*fade).toFixed(3)+")";cx.lineWidth=2.5;cx.beginPath();
+        for(var j=0;j<=shown;j++){var q=lit[j];j?cx.lineTo(q.x,q.y):cx.moveTo(q.x,q.y)}cx.stroke()}
+      pts.forEach(function(p){var i=lit.indexOf(p),on=i>-1&&i<=shown;
+        cx.fillStyle="rgba("+rgb+","+(on?(0.7*fade+0.28*(1-fade)):0.28).toFixed(3)+")";cx.beginPath();cx.arc(p.x,p.y,on?4.5:2.6,0,7);cx.fill()});
+    }
+    function step(){
+      if(!running)return;
+      pts.forEach(function(p){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1});
+      litT++;if(litT>230)pickPath();
+      draw();requestAnimationFrame(step);
+    }
+    function start(){if(!running&&!reduced&&visible&&!document.hidden){running=true;requestAnimationFrame(step)}}
+    function stop(){running=false}
+    readColour();size();pickPath();litT=reduced?120:0;draw();
+    addEventListener("resize",function(){size();draw()});
+    new MutationObserver(function(){readColour();draw()}).observe(root,{attributes:true,attributeFilter:["data-theme"]});
+    if("IntersectionObserver" in window)new IntersectionObserver(function(es){visible=es[0].isIntersecting;visible?start():stop()}).observe(cv);
+    document.addEventListener("visibilitychange",function(){document.hidden?stop():start()});
+    start();
+  })();
+
+  /* 4. Gears: draw three gear shapes */
+  (function(){
+    function gear(cxp,cyp,r,teeth){
+      var d="",tw=Math.PI/teeth,ri=r-7;
+      for(var t=0;t<teeth;t++){
+        var a=t*2*tw;
+        [[ri,a],[r,a+tw*.25],[r,a+tw*.95],[ri,a+tw*1.2]].forEach(function(v,i){
+          d+=(t===0&&i===0?"M":"L")+(cxp+v[0]*Math.cos(v[1])).toFixed(1)+" "+(cyp+v[0]*Math.sin(v[1])).toFixed(1)+" ";
+        });
+      }
+      var h=r*.32;
+      return d+"Z M"+(cxp+h)+" "+cyp+" A"+h+" "+h+" 0 1 0 "+(cxp-h)+" "+cyp+" A"+h+" "+h+" 0 1 0 "+(cxp+h)+" "+cyp+" Z";
+    }
+    var g=document.querySelectorAll("#gears path");if(g.length!==3)return;
+    g[0].setAttribute("d",gear(70,80,48,12));g[1].setAttribute("d",gear(154,80,33,8));g[2].setAttribute("d",gear(206,38,24,6));
+    document.querySelector("#gears .g2").setAttribute("transform","rotate(11 154 80)");
+  })();
+
+  /* 11. Flip cards: tap or Enter/Space flips them (hover and keyboard focus flip them too) */
+  document.querySelectorAll(".skill.flip").forEach(function(c){
+    c.addEventListener("click",function(){c.classList.toggle("on")});
+    c.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();c.classList.toggle("on")}});
+  });
 
   /* Copy email address */
   var copyBtn=document.getElementById("copy-email");
