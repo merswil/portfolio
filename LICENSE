@@ -1,17 +1,37 @@
-MIT License
-
-Copyright (c) 2026 Mokete Merswil .A
-
+LICENSE
+MIT License (code only)
+ 
+Copyright (c) 2026 Mokete Merswil Akama
+ 
+SCOPE
+ 
+This license applies only to the source code in this repository: the HTML,
+CSS and JavaScript in index.html.
+ 
+It does NOT apply to the following personal content, which remains
+Copyright (c) 2026 Mokete Merswil Akama, all rights reserved:
+ 
+  - the photograph (merswil.jpg)
+  - the CV (cv.pdf)
+  - the written personal content on the website and in README.md,
+    including the biography, project descriptions, skills and education
+ 
+This personal content may be viewed and linked to, but may not be copied,
+modified, republished or reused without written permission from
+Mokete Merswil Akama.
+ 
+------------------------------------------------------------------------
+ 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights
 to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 copies of the Software, and to permit persons to whom the Software is
 furnished to do so, subject to the following conditions:
-
+ 
 The above copyright notice and this permission notice shall be included in all
 copies or substantial portions of the Software.
-
+ 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -19,3 +39,4 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+ 
