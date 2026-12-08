@@ -59,3 +59,51 @@ English, Finnish, French
 ---
 
 Open to junior software developer and backend developer roles, and internships, in Finland or remote.
+
+---
+
+<details>
+<summary><strong>About this repository and the portfolio website</strong> (click to open)</summary>
+
+<br>
+
+### Website link
+
+**https://merswil.github.io/merswil/**
+
+This is the link to put on LinkedIn.
+
+### How it is published
+
+The website lives in this repository, github.com/merswil/merswil (a repository is a project folder on GitHub). GitHub Pages, GitHub's free website hosting, is switched on for it: Settings → Pages → Deploy from a branch, branch **main**, folder **/ (root)**.
+
+The repository holds these files:
+
+- `index.html`: the website itself
+- `cv.pdf`: the CV, downloaded by the "Download CV" buttons
+- `README.md`: this file, shown on the GitHub profile page
+
+### How to upload or update files
+
+1. Open https://github.com/merswil/merswil and click the **Code** tab.
+2. Click **Add file → Upload files**.
+3. Drag in `index.html`, `cv.pdf` or `README.md`. A file with the same name as an existing one replaces it.
+4. Scroll down and click **Commit changes** (a commit is GitHub's word for saving a change).
+5. Wait one to two minutes, then open https://merswil.github.io/merswil/. If it isn't ready, the **Actions** tab shows a green tick when publishing has finished, or a red cross if it failed.
+
+### Still to edit in index.html
+
+Search the file for `EDIT:` to find each spot.
+
+- The start date in the "Available for full-time work" line
+- The live link for the DSA II Visualization Lab (check that it opens)
+- The JavaZero live site and code links
+- The skills lists, so they match the real level
+- The start years in the Education section
+
+### Adding it to LinkedIn
+
+- **Profile → Contact info → Website:** paste https://merswil.github.io/merswil/ and choose "Portfolio".
+- **Featured section → Add a link:** paste the same link so it shows as a card on the profile.
+
+</details>
