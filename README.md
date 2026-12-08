@@ -6,7 +6,7 @@ I build backend logic and web tools in Java and JavaScript. Before software, I e
 
 I'm graduating in December 2026 and I'm available for full-time work from January 2027.
 
-**[Portfolio website](https://merswil.github.io/)** · **[Download CV](https://merswil.github.io/cv.pdf)** · **[LinkedIn](https://www.linkedin.com/in/mokete-merswil-akama-0813772b8)** · **[Email](mailto:moketemerswil01@gmail.com)**
+**[Portfolio website](https://merswil.github.io/merswil/)** · **[Download CV](https://merswil.github.io/merswil/cv.pdf)** · **[LinkedIn](https://www.linkedin.com/in/mokete-merswil-akama-0813772b8)** · **[Email](mailto:moketemerswil01@gmail.com)**
 
 ---
 
