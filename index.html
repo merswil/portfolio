@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mokete Merswil Akama | Junior Software Developer</title>
+<meta name="description" content="Mokete Merswil Akama: junior software developer with a backend focus, based in Finland. BSc Computer Science, University of Eastern Finland (December 2026).">
+<!-- These tags control the preview card when the link is shared on LinkedIn -->
+<meta property="og:title" content="Mokete Merswil Akama | Junior Software Developer">
+<meta property="og:description" content="Backend-focused junior developer. Java, data structures and algorithms, distributed systems. Open to roles in Finland or remote.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://merswil.github.io/merswil/">
+<meta property="og:image" content="https://merswil.github.io/merswil/merswil.jpg">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<script>
+  document.documentElement.classList.add("js");
+  try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}
+</script>
+<style>
+  /* ---------- Colours ----------
+     Every text colour has at least 4.5:1 contrast with its background (WCAG AA). */
+  :root{
+    --bg:#FFFFFF;
+    --hero:#DDE4EC;        /* soft blue-grey block */
+    --band:#F3F6F9;
+    --card:#FFFFFF;
+    --ink:#1F2E45;
+    --text:#2E3B4E;
+    --muted:#4F5B6E;
+    --line:#D3DBE5;
+    --hero-line:#C3CEDB;
+    --accent:#2F4A78;
+    --accent-hover:#243A60;
+    --accent-soft:#E1E8F1;
+    --focus:#2F4A78;
+    --shadow:0 1px 2px rgba(31,46,69,.05),0 8px 24px rgba(31,46,69,.06);
+    --on-accent:#FFFFFF;
+    --gutter:clamp(20px,5vw,72px);
+    --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+    --sans:"Atkinson Hyperlegible",Verdana,system-ui,sans-serif;
+  }
+  /* Dark mode for people who are sensitive to bright screens */
+  /* Dark colours: used when the visitor picks dark mode with the button,
+     or when their device is set to dark mode and they haven't picked light */
+  :root[data-theme="dark"]{
+      --bg:#14181F;
+      --hero:#1E2633;
+      --band:#181D25;
+      --card:#1F2631;
+      --ink:#EEF2F7;
+      --text:#D6DDE7;
+      --muted:#AEB8C6;
+      --line:#323C4B;
+      --hero-line:#3A4658;
+      --accent:#A9C1EA;
+      --accent-hover:#C6D6F2;
+      --accent-soft:#2A3750;
+      --focus:#C6D6F2;
+      --shadow:none;
+      --on-accent:#14181F;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#14181F;
+      --hero:#1E2633;
+      --band:#181D25;
+      --card:#1F2631;
+      --ink:#EEF2F7;
+      --text:#D6DDE7;
+      --muted:#AEB8C6;
+      --line:#323C4B;
+      --hero-line:#3A4658;
+      --accent:#A9C1EA;
+      --accent-hover:#C6D6F2;
+      --accent-soft:#2A3750;
+      --focus:#C6D6F2;
+      --shadow:none;
+      --on-accent:#14181F;
+    }
+  }
+
+  /* ---------- Base ----------
+     Sizes are in rem and the base size grows with the screen,
+     so the page scales from phones to large monitors. */
+  html{font-size:clamp(16px,0.55vw + 11px,21px);scroll-behavior:smooth}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:1.0625rem;line-height:1.7}
+  a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+  a:hover{color:var(--accent-hover);text-decoration-thickness:2px}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+  .wrap{width:100%;max-width:1360px;margin:0 auto;padding:0 var(--gutter)}
+  h1,h2,h3{color:var(--ink);margin:0;line-height:1.2}
+  h1,h2{font-family:var(--serif);font-weight:400}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .skip{position:absolute;left:16px;top:-80px;background:var(--accent);color:#fff;padding:.6rem 1rem;border-radius:999px;font-weight:700;z-index:100;text-decoration:none}
+  .skip:focus{top:12px;color:#fff}
+
+  /* ---------- Navigation ---------- */
+  .navbar{background:var(--hero);position:sticky;top:0;z-index:20}
+  .navbar.scrolled{box-shadow:0 1px 0 var(--hero-line),0 6px 18px rgba(31,46,69,.08)}
+  nav{display:flex;justify-content:space-between;align-items:center;min-height:4.4rem;gap:1rem;flex-wrap:wrap;border-bottom:1px solid var(--hero-line)}
+  .mark{color:var(--ink);text-decoration:none;font-family:var(--serif);font-size:1.2rem}
+  nav ul{display:flex;flex-wrap:wrap;gap:.25rem;list-style:none;margin:0;padding:0}
+  nav ul a{display:inline-block;color:var(--text);text-decoration:none;padding:.5rem .85rem;border-radius:999px;font-size:1rem}
+  nav ul a:hover{background:var(--card);color:var(--ink)}
+
+  /* ---------- Buttons (at least 48px tall) ---------- */
+  .actions{display:flex;flex-wrap:wrap;gap:.75rem}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.6rem 1.5rem;border-radius:999px;font-weight:700;font-size:1rem;text-decoration:none;border:2px solid var(--line);color:var(--ink);background:var(--card)}
+  .btn:hover{border-color:var(--accent);color:var(--ink)}
+  .btn.primary,.btn.primary:hover{color:var(--on-accent)}
+  .btn.primary{background:var(--accent);border-color:var(--accent)}
+  .btn.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+  button.btn{font-family:inherit;cursor:pointer}
+
+  /* Nav extras: current section, theme switch, phone menu */
+  nav ul a[aria-current="true"]{background:var(--card);color:var(--ink);font-weight:700}
+  .nav-tools{display:flex;align-items:center;gap:.5rem;order:3}
+  nav ul{order:2;margin-left:auto}
+  .icon-btn{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:.4rem .9rem;border-radius:999px;border:2px solid var(--hero-line);background:var(--card);color:var(--ink);font:inherit;font-size:.95rem;font-weight:700;cursor:pointer}
+  .icon-btn:hover{border-color:var(--accent)}
+  .icon-btn svg{width:1.1rem;height:1.1rem;flex:none}
+  .menu-btn{display:none}
+  nav{flex-wrap:nowrap}
+  nav ul a{padding:.5rem .7rem}
+  .mark,nav ul a,.icon-btn{white-space:nowrap}
+  nav ul{flex-wrap:nowrap}
+  .theme-label{display:none}
+  #theme-btn{padding:.4rem .75rem}
+
+  /* Small messages ("Email address copied") */
+  .toast{position:fixed;left:50%;bottom:1.5rem;transform:translate(-50%,150%);opacity:0;visibility:hidden;background:var(--ink);color:var(--bg);padding:.8rem 1.4rem;border-radius:999px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.2);transition:transform .25s ease;z-index:50;max-width:calc(100% - 2rem);text-align:center}
+  .toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+  .toast{transition:transform .25s ease,opacity .25s ease,visibility .25s}
+
+  /* Back to top */
+  .to-top{position:fixed;right:1.2rem;bottom:1.2rem;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--on-accent);text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+  .to-top.show{opacity:1;pointer-events:auto}
+  .to-top svg{width:1.3rem;height:1.3rem}
+
+  /* Live clock: just the time, in digital-clock style digits */
+  .lcd{display:inline-flex;align-items:center;gap:.4rem;color:var(--ink);padding:0 .3rem}
+  .lcd-digits{height:46px;width:auto;display:block;overflow:visible}
+  .lcd-digits .seg{fill:currentColor;opacity:0}
+  .lcd-digits .seg.on{opacity:1}
+  .lcd-digits .dot{fill:currentColor}
+  .lcd-digits .dot.off{opacity:.15}
+  .lcd-digits .sec .seg.on{opacity:.7}
+  .lcd-ampm{display:flex;flex-direction:column;font:700 .9rem/1.15 var(--sans);letter-spacing:.05em}
+  .lcd-ampm span{display:none}
+  .lcd-side{display:flex;flex-direction:column;gap:.15rem;line-height:1}
+  .lcd-place{-webkit-appearance:none;appearance:none;field-sizing:content;font:700 .78rem/1.2 var(--sans);color:var(--muted);border:1px solid transparent;border-radius:6px;padding:.1rem 1.1rem .1rem .15rem;min-height:24px;cursor:pointer;max-width:9rem;
+       background:transparent url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'><path d='M2 3.5l3 3 3-3' fill='none' stroke='%234F5B6E' stroke-width='1.6' stroke-linecap='round'/></svg>") no-repeat right .3rem center}
+  .lcd-place:hover{border-color:var(--hero-line);color:var(--ink)}
+  .lcd-place option{color:#1F2E45;background:#fff}
+  .lcd-ampm span.on{display:block}
+
+  /* Entrance animation: the intro appears once, in sequence, when the page opens */
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  @keyframes settle{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+  .intro .available,.intro .hello,.intro h1,.intro .actions{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+  .intro .hello{animation-delay:.08s}
+  .intro h1{animation-delay:.16s}
+  .intro .actions{animation-delay:.3s}
+  .photo{animation:settle .9s cubic-bezier(.2,.7,.2,1) .2s both}
+  .facts{animation:rise .7s cubic-bezier(.2,.7,.2,1) .45s both}
+
+  /* ---------- Intro ---------- */
+  .hero{background:var(--hero)}
+  .intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(2rem,5vw,5rem);align-items:center;padding:clamp(3rem,7vw,5.5rem) 0 clamp(2rem,4vw,3rem)}
+  .available{display:inline-block;margin:0 0 1.4rem;font-weight:700;font-size:.95rem;color:var(--accent);background:var(--card);padding:.35rem 1rem;border-radius:999px}
+  .hello{margin:0 0 .8rem;color:var(--muted);font-size:1.1rem;padding-bottom:.6rem;border-bottom:1px solid var(--hero-line);max-width:32rem}
+  .intro h1{font-size:clamp(1.9rem,3.1vw,3rem);line-height:1.28;margin-bottom:2.2rem}
+  .photo{width:100%;height:auto;max-width:520px;justify-self:end;aspect-ratio:1/1;object-fit:cover;border-radius:32px;background:var(--card);box-shadow:var(--shadow)}
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:0;margin:0;background:var(--card);border-radius:24px;box-shadow:var(--shadow);overflow:hidden;translate:0 50%}
+  .facts div{padding:1.2rem 1.6rem;border-right:1px solid var(--line)}
+  .facts div:last-child{border-right:0}
+  .facts dt{font-size:.95rem;color:var(--muted)}
+  .facts dd{margin:0;color:var(--ink);font-weight:700}
+  .after-hero{padding-top:clamp(7.5rem,11vw,9.5rem)!important}
+
+  /* ---------- Sections ---------- */
+  section{padding:clamp(3.5rem,7vw,6rem) 0}
+  section.alt{background:var(--band)}
+  h2{font-size:clamp(1.9rem,3vw,2.6rem);margin-bottom:.6rem}
+  .intro-text{margin:0 0 2.2rem;color:var(--muted);max-width:60ch}
+  .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,4rem);margin-top:1.6rem}
+  .about p{margin:0}
+
+  /* Projects */
+  .project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,28rem),1fr));gap:1.6rem}
+  .project{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(1.5rem,2.6vw,2.4rem);display:flex;flex-direction:column;box-shadow:var(--shadow)}
+  .kind{margin:0 0 .5rem;font-size:.95rem;font-weight:700;color:var(--accent)}
+  .project h3{font-family:var(--serif);font-weight:600;font-size:1.55rem;margin-bottom:.7rem}
+  .project p{margin:0 0 1rem}
+  .project ul.points{margin:0 0 1.3rem;padding-left:1.3rem;flex:1}
+  .project ul.points li{margin-bottom:.35rem}
+  .project ul.points li::marker{color:var(--accent)}
+  .tech{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:0 0 1.5rem;padding:0}
+  .tech li{font-size:.9rem;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:.2rem .8rem;border-radius:999px}
+  .links{display:flex;flex-wrap:wrap;gap:.75rem}
+
+  /* Tool strip (like a row of partner logos) */
+  .stack-strip{margin-top:3rem;padding-top:1.6rem;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2.4rem}
+  .stack-strip p{margin:0;color:var(--muted);font-size:.95rem;flex-basis:100%}
+  .stack-strip ul{display:flex;flex-wrap:wrap;gap:.8rem 2.4rem;list-style:none;margin:0;padding:0}
+  .stack-strip li{font-family:var(--serif);font-size:clamp(1.15rem,1.6vw,1.45rem);color:var(--ink);opacity:.85}
+
+  /* How I work: three steps in order */
+  .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1.6rem;counter-reset:step}
+  .steps li{counter-increment:step;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:1.8rem;box-shadow:var(--shadow)}
+  .steps li::before{content:counter(step);display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;margin-bottom:1rem}
+  .steps h3{font-family:var(--serif);font-weight:600;font-size:1.35rem;margin-bottom:.5rem}
+  .steps p{margin:0}
+
+  /* Project tabs */
+  .tabs{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.6rem}
+  .tab{font:inherit;font-weight:700;min-height:48px;padding:.6rem 1.4rem;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
+  .tab:hover{border-color:var(--accent)}
+  .tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .tabpanel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:center;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(1.5rem,3vw,2.6rem);box-shadow:var(--shadow)}
+  .tabpanel[hidden]{display:none}
+  .tabpanel .project{border:0;box-shadow:none;padding:0;background:transparent}
+  /* Project preview: a simple picture of each project (no code) */
+  .preview{width:100%;min-width:0;margin:0;border-radius:18px;overflow:hidden;background:var(--bg);border:1px solid var(--line);box-shadow:0 14px 34px rgba(20,28,45,.14)}
+  .window-bar{display:flex;align-items:center;gap:.4rem;padding:.65rem 1rem;background:var(--hero);border-bottom:1px solid var(--line)}
+  .window-bar i{width:10px;height:10px;border-radius:50%;background:var(--hero-line);display:block}
+  .window-bar span{margin-left:.6rem;font-size:.85rem;color:var(--muted);background:var(--card);padding:.1rem .8rem;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pv{padding:1.2rem;font-size:.92rem}
+  .pv-dsa{display:grid;grid-template-columns:7.5rem 1fr;gap:1rem}
+  .pv-side{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.3rem}
+  .pv-side li{padding:.35rem .7rem;border-radius:8px;color:var(--muted)}
+  .pv-side li.on{background:var(--accent-soft);color:var(--accent);font-weight:700}
+  .pv-title{margin:0 0 .6rem;font-weight:700;color:var(--ink)}
+  .pv-graph{width:100%;height:auto;display:block;margin-bottom:.8rem}
+  .pv-graph .edges line{stroke:var(--line);stroke-width:3}
+  .pv-graph .path line{stroke:var(--accent);stroke-width:4;stroke-linecap:round}
+  .pv-graph circle{fill:var(--card);stroke:var(--hero-line);stroke-width:2.5}
+  .pv-graph circle.hit{fill:var(--accent);stroke:var(--accent)}
+  .pv-graph text{font:700 11px var(--sans);text-anchor:middle;fill:var(--ink)}
+  .pv-graph .labels text:nth-child(1),.pv-graph .labels text:nth-child(2),.pv-graph .labels text:nth-child(4),.pv-graph .labels text:nth-child(6){fill:var(--on-accent)}
+  .pv-btns{display:flex;flex-wrap:wrap;gap:.4rem}
+  .pv-btn{font-size:.8rem;font-weight:700;padding:.3rem .8rem;border-radius:999px;border:1.5px solid var(--line);color:var(--text)}
+  .pv-btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .pv-progress{margin-bottom:.8rem;color:var(--muted);font-size:.85rem}
+  .pv-progress b{display:block;height:8px;border-radius:999px;background:var(--accent-soft);margin-top:.3rem;overflow:hidden}
+  .pv-progress i{display:block;height:100%;background:var(--accent);border-radius:999px}
+  .pv-list{list-style:none;margin:0 0 .8rem;padding:0;display:flex;flex-direction:column;gap:.35rem}
+  .pv-list li{display:flex;align-items:center;gap:.6rem;padding:.4rem .7rem;border-radius:8px;border:1px solid var(--line)}
+  .pv-list li::before{content:"";width:1rem;height:1rem;border-radius:50%;border:2px solid var(--hero-line);flex:none}
+  .pv-list li.done::before{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--card)}
+  .pv-list li.now{border-color:var(--accent);font-weight:700;color:var(--ink)}
+  .pv-result{margin:0 0 .8rem;padding:.5rem .8rem;border-radius:8px;background:var(--accent-soft);color:var(--accent);font-weight:700}
+  .pv-grid{list-style:none;margin:0 0 .8rem;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.4rem}
+  .pv-grid li{padding:.5rem .7rem;border-radius:10px;border:1px solid var(--line);display:flex;align-items:center;gap:.5rem}
+  .pv-grid li::before{content:"";width:.8rem;height:.8rem;border-radius:50%;border:2px solid var(--hero-line);flex:none}
+  .pv-grid li.done::before{background:var(--accent);border-color:var(--accent)}
+  .pv-grid li.now{border-color:var(--accent);font-weight:700;color:var(--ink)}
+  .pv-quiz{border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;margin-bottom:.8rem}
+  .pv-quiz p{margin:0 0 .4rem;color:var(--ink);font-weight:700}
+  .pv-quiz ul{list-style:none;margin:0;padding:0;display:flex;gap:.4rem;flex-wrap:wrap}
+  .pv-quiz li{padding:.2rem .8rem;border-radius:999px;border:1.5px solid var(--line)}
+  .pv-quiz li.ok{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700}
+  .pv-steps{list-style:none;margin:0 0 .8rem;padding:0;display:flex;gap:.4rem}
+  .pv-steps li{flex:1;display:flex;align-items:center;gap:.45rem;padding:.4rem .55rem;border-radius:10px;border:1px solid var(--line);font-size:.85rem}
+  .pv-steps b{display:grid;place-items:center;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:.75rem;flex:none}
+  .pv-steps li.done b{background:var(--accent);color:var(--on-accent)}
+  .pv-steps li.now{border-color:var(--accent);font-weight:700;color:var(--ink)}
+  .pv-card{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;padding:.8rem;border-radius:10px;background:var(--hero);margin-bottom:.8rem}
+  .pv-dot{width:.55rem;height:.55rem;border-radius:50%;background:var(--accent);opacity:.6}
+  .pv-line{flex-basis:100%;height:.5rem;border-radius:999px;background:var(--hero-line)}
+  .pv-line.short{flex-basis:60%}
+  .pv-cy{display:grid;grid-template-columns:7.5rem 1fr;gap:1rem}
+  .pv-field{padding:.55rem .8rem;border:1.5px solid var(--line);border-radius:10px;letter-spacing:.2em;color:var(--ink);margin-bottom:.6rem;font-size:.8rem}
+  .pv-meter{display:flex;align-items:center;gap:.3rem;margin-bottom:.7rem}
+  .pv-meter i{flex:1;height:.45rem;border-radius:999px;background:var(--accent)}
+  .pv-meter span{margin-left:.4rem;font-weight:700;color:var(--accent);font-size:.85rem}
+  .pv-tips{list-style:none;margin:0;padding:0;font-size:.85rem}
+  .pv-tips li{display:flex;gap:.5rem;align-items:center;padding:.15rem 0}
+  .pv-tips li::before{content:"";width:.7rem;height:.7rem;border-radius:50%;background:var(--accent);box-shadow:inset 0 0 0 2px var(--card);border:1.5px solid var(--accent);flex:none}
+  .tabpanel.enter .pv-meter i{animation:grow .8s cubic-bezier(.2,.7,.2,1) both}
+  .tabpanel.enter .pv-meter i:nth-child(1){animation-delay:.7s}.tabpanel.enter .pv-meter i:nth-child(2){animation-delay:.85s}
+  .tabpanel.enter .pv-meter i:nth-child(3){animation-delay:1s}.tabpanel.enter .pv-meter i:nth-child(4){animation-delay:1.15s}
+  .preview figcaption{padding:.6rem 1.1rem;font-size:.85rem;color:var(--muted);border-top:1px solid var(--line)}
+
+  /* Skills */
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:1.2rem}
+  .skill{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:1.5rem 1.6rem;box-shadow:var(--shadow)}
+  .skill h3{font-size:1.1rem;margin-bottom:.6rem;color:var(--accent)}
+  .skill ul{list-style:none;margin:0;padding:0}
+  .skill li{padding:.15rem 0}
+
+  /* Education */
+  .edu{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:1.6rem}
+  .edu li{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:1.6rem 1.8rem;box-shadow:var(--shadow)}
+  .edu .when{display:block;color:var(--accent);font-weight:700;font-size:.95rem;margin-bottom:.3rem}
+  .edu h3{font-family:var(--serif);font-weight:600;font-size:1.3rem;margin-bottom:.3rem}
+  .edu p{margin:0;color:var(--muted)}
+
+  /* Contact */
+  .contact .inner{display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap;background:var(--hero);border-radius:32px;padding:clamp(2rem,5vw,3.5rem)}
+  .contact h2{margin-bottom:.5rem}
+  .contact p{max-width:50ch;margin:0}
+
+  /* Footer */
+  footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;padding:1.6rem 0 2.4rem;font-size:.95rem;color:var(--muted);border-top:1px solid var(--line)}
+  footer ul{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;list-style:none;margin:0;padding:0}
+  footer a{color:var(--muted)}
+  footer a:hover{color:var(--accent)}
+
+
+  /* ---------- Effects (all switch off when "reduce motion" is on) ---------- */
+  /* Typing headline */
+  .type .rest{visibility:hidden}
+  .caret{display:inline-block;width:3px;height:.95em;margin:0 1px -.1em;background:var(--accent);border-radius:2px;opacity:0}
+  .typing .caret{opacity:1;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  /* Lines that draw themselves */
+  .hello{position:relative;border-bottom:0!important}
+  .hello::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--hero-line);transform-origin:left;animation:draw 1s cubic-bezier(.2,.7,.2,1) .35s both}
+  @keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  section h2::after{content:"";display:block;width:3rem;height:3px;border-radius:2px;background:var(--accent);margin-top:.7rem;transform-origin:left}
+  .contact h2::after{display:none}
+  .reveal h2::after{transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.7,.2,1) .3s}
+  .reveal.in h2::after{transform:scaleX(1)}
+  /* Sections fade in as you scroll */
+  .reveal>.wrap{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in>.wrap{opacity:1;transform:none}
+  /* Cards lift on hover */
+  .tabpanel,.skill,.edu li,.steps li{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+  @media (hover:hover){
+    .skill:hover,.edu li:hover,.steps li:hover{transform:translateY(-5px);box-shadow:0 2px 4px rgba(31,46,69,.06),0 16px 36px rgba(31,46,69,.14);border-color:var(--hero-line)}
+    .tabpanel:hover{box-shadow:0 2px 4px rgba(31,46,69,.06),0 16px 36px rgba(31,46,69,.12)}
+  }
+  /* Smooth tab change, and the project picture builds itself */
+  .tabpanel.enter{animation:panelIn .45s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes panelIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .js .bi{opacity:0}
+  .tabpanel.enter .bi{animation:buildIn .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*.14s + .2s)}
+  @keyframes buildIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .tabpanel.enter .pv-graph .path line{stroke-dasharray:80;animation:pathDraw .5s ease both}
+  .tabpanel.enter .pv-graph .path line:nth-child(1){animation-delay:.8s}
+  .tabpanel.enter .pv-graph .path line:nth-child(2){animation-delay:1.1s}
+  .tabpanel.enter .pv-graph .path line:nth-child(3){animation-delay:1.4s}
+  @keyframes pathDraw{from{stroke-dashoffset:80}to{stroke-dashoffset:0}}
+  .tabpanel.enter .pv-progress i{animation:grow 1s cubic-bezier(.2,.7,.2,1) .7s both}
+  @keyframes grow{from{width:0}}
+  /* Photo tilt */
+  .photo.tilt{transition:transform .15s ease-out;will-change:transform}
+
+
+  /* 3. Living network behind the top section */
+  .hero{position:relative}
+  .hero>.wrap{position:relative;z-index:1}
+  .net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  main,body>.wrap{position:relative;z-index:1}
+  .hero{background:color-mix(in srgb,var(--hero) 84%,transparent)!important}
+  section.alt{background:color-mix(in srgb,var(--band) 82%,transparent)!important}
+  .navbar{background:color-mix(in srgb,var(--hero) 88%,transparent)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+
+  /* Photo area: round photo in an orbit, with floating labels */
+  .photo-wrap{position:relative;width:100%;max-width:480px;aspect-ratio:1;justify-self:end;display:grid;place-items:center}
+  .photo-wrap .photo{position:relative;z-index:1;width:76%;max-width:none;aspect-ratio:1;border-radius:50%;border:8px solid var(--card);justify-self:auto;box-shadow:0 18px 40px rgba(31,46,69,.18)}
+  .orbit{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .orbit .ring{fill:none;stroke:var(--hero-line);stroke-width:1}
+  .orbit .ring.outer{stroke:color-mix(in srgb,var(--accent) 22%,transparent)}
+  .orbit .ring.dashed{stroke:color-mix(in srgb,var(--accent) 45%,transparent);stroke-dasharray:2 5;stroke-width:1.2}
+  .orbit .spoke{stroke:color-mix(in srgb,var(--accent) 35%,transparent);stroke-width:1}
+  .orbit .node{fill:var(--accent)}
+  .orbit .spin{transform-origin:100px 100px;animation:spin 60s linear infinite}
+  .chip{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:.45rem;padding:.45rem .95rem;border-radius:999px;background:var(--card);color:var(--ink);font-weight:700;font-size:.9rem;white-space:nowrap;box-shadow:0 8px 22px rgba(31,46,69,.14);border:1px solid var(--line);animation:bob 6s ease-in-out infinite}
+  .chip i{width:.6rem;height:.6rem;border-radius:50%;background:#1E9E62;box-shadow:0 0 0 4px color-mix(in srgb,#1E9E62 22%,transparent)}
+  .chip-a{top:9%;left:-3%}
+  .chip-b{top:50%;right:-6%;animation-delay:-2s}
+  .chip-c{bottom:8%;left:4%;animation-delay:-4s}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+  /* 4. Turning gears beside "How I work" */
+  .approach-head{display:flex;justify-content:space-between;align-items:center;gap:2rem}
+  .gears{width:clamp(130px,17vw,220px);height:auto;flex:none;overflow:visible}
+  .gears .g1{transform-origin:70px 80px;animation:spin 10s linear infinite}
+  .gears .g2{transform-origin:154px 80px;animation:spin 6.67s linear infinite reverse}
+  .gears .g3{transform-origin:206px 38px;animation:spin 5s linear infinite}
+  .gears .g1 path{fill:var(--accent)}
+  .gears .g2 path{fill:color-mix(in srgb,var(--accent) 60%,var(--bg))}
+  .gears .g3 path{fill:var(--muted)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* 6. Sliding tool ticker */
+  .ticker{width:100%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .track{display:flex;width:max-content;animation:slide 26s linear infinite}
+  .ticker:hover .track{animation-play-state:paused}
+  .track span{font-family:var(--serif);font-size:clamp(1.25rem,1.9vw,1.7rem);color:var(--ink);white-space:nowrap;display:inline-flex;align-items:center}
+  .track span::after{content:"";display:inline-block;width:.45rem;height:.45rem;border-radius:50%;background:var(--accent);opacity:.45;margin:0 2.4rem}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  /* 11. Flip cards for skills */
+  .skill.flip{perspective:900px;padding:0;background:none;border:0;box-shadow:none;min-height:13.5rem;cursor:pointer;outline-offset:4px}
+  .skill.flip:hover{transform:none;box-shadow:none}
+  .flip-in{position:relative;display:block;height:100%;min-height:13.5rem;transition:transform .7s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+  .skill.flip:hover .flip-in,.skill.flip:focus-visible .flip-in,.skill.flip.on .flip-in{transform:rotateY(180deg)}
+  .flip-front,.flip-back{position:absolute;inset:0;border-radius:24px;-webkit-backface-visibility:hidden;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;padding:1.4rem 1.5rem}
+  .flip-front{background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);align-items:center;text-align:center}
+  .flip-front h3{font-family:var(--serif);font-weight:600;font-size:1.45rem;color:var(--ink)!important;margin:0 0 .4rem}
+  .flip-hint{font-size:.9rem;color:var(--muted)}
+  .flip-back{background:var(--accent);color:var(--on-accent);transform:rotateY(180deg)}
+  .flip-back ul{list-style:none;margin:0;padding:0}
+  .flip-back li{padding:.2rem 0;font-weight:700}
+
+  /* ---------- Smaller screens ---------- */
+  @media (max-width:900px){
+    .intro{grid-template-columns:1fr}
+    .photo-wrap{justify-self:center;max-width:300px;order:-1;margin:.5rem auto 0}
+    .chip{font-size:.78rem;padding:.35rem .75rem}
+    .chip-a{left:-2%}.chip-b{right:-2%}
+    .facts{translate:none;margin-bottom:2.5rem}
+    .facts div{border-right:0;border-bottom:1px solid var(--line)}
+    .facts div:last-child{border-bottom:0}
+    .after-hero{padding-top:clamp(3.5rem,7vw,6rem)!important}
+    .about{grid-template-columns:1fr}
+    .tabpanel{grid-template-columns:1fr}
+  }
+  @media (max-width:520px){.pv-dsa,.pv-cy{grid-template-columns:1fr}.pv-side{flex-direction:row;flex-wrap:wrap}.pv-steps{flex-wrap:wrap}}
+  @media (max-width:600px){.approach-head{align-items:flex-start}.gears{width:96px;margin-top:.4rem}}
+  @media (max-width:760px){
+    .menu-btn{display:inline-flex}
+    nav{padding:.5rem 0;flex-wrap:wrap}
+    nav ul{display:none;order:4;width:100%;margin-left:0;flex-direction:column;padding:.5rem 0 1rem}
+    nav ul.open{display:flex}
+    nav ul a{display:block;padding:.75rem 1rem}
+    .theme-label{display:none}
+    .lcd-digits{height:38px}
+  }
+  @media (max-width:600px){.actions .btn{flex:1 1 auto}}
+
+  /* ---------- Printing: a clean one-column version for paper or PDF ---------- */
+  @media print{
+    .navbar,.skip,.actions,.links,.to-top,.toast,.photo,.available{display:none!important}
+    body{font-size:11pt;color:#000;background:#fff}
+    .hero,.alt,.contact .inner{background:#fff!important}
+    .facts{translate:none;box-shadow:none;border:1px solid #999}
+    .project,.skill,.edu li,.steps li{box-shadow:none;border:1px solid #999;break-inside:avoid}
+    .tabs,.preview{display:none!important}
+    .tabpanel[hidden]{display:block!important}
+    .tabpanel{display:block;box-shadow:none;border:0;padding:0;margin-bottom:1rem}
+    section{padding:1.2rem 0}
+    .after-hero{padding-top:1.2rem!important}
+    .intro{display:block;padding:0 0 1rem}
+    footer{display:block}
+    footer ul{display:none}
+    .print-contact{display:block!important;margin-top:.5rem}
+    .reveal>.wrap,.js .bi{opacity:1!important;transform:none!important}
+    h2::after,.caret{display:none!important}
+    .net,.orbit,.chip,.gears,.ticker{display:none!important}
+    .stack-strip ul.sr-only{position:static!important;width:auto!important;height:auto!important;clip:auto!important;overflow:visible!important;white-space:normal!important;margin:0!important}
+    .skill.flip,.flip-in{min-height:0!important}
+    .flip-in{transform:none!important}
+    .flip-front,.flip-back{position:static!important;transform:none!important;background:#fff!important;color:#000!important;box-shadow:none!important;border:0!important;padding:.3rem 0!important;align-items:flex-start;text-align:left}
+    .flip-hint{display:none}
+    .skill.flip{border:1px solid #999!important;padding:.6rem 1rem!important;break-inside:avoid}
+  }
+  .print-contact{display:none}
+
+  /* ---------- User settings ---------- */
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}*{transition:none!important;animation:none!important}
+    .reveal>.wrap,.js .bi{opacity:1!important;transform:none!important}
+    .reveal h2::after{transform:none!important}
+    .track{flex-wrap:wrap;width:auto;row-gap:.6rem}
+    .track .dup{display:none}
+    .ticker{-webkit-mask-image:none;mask-image:none}
+  }
+  @media (prefers-contrast:more){:root{--line:#5C6779;--hero-line:#5C6779;--muted:var(--text)}.btn{border-color:var(--ink)}}
+  @media (forced-colors:active){.btn,.project,.skill,.edu li,.facts,.contact .inner{border:2px solid CanvasText}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<canvas class="net" id="net" aria-hidden="true"></canvas>
+
+<header class="navbar">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="mark" href="#top">Mokete Merswil Akama</a>
+      <div class="nav-tools">
+        <div class="lcd" id="lcd" title="My current local time in Finland" role="group" aria-label="Clock">
+          <span class="sr-only" id="clock-sr">My local time in Finland</span>
+          <svg class="lcd-digits" id="lcd-digits" viewBox="0 0 134 36" aria-hidden="true"></svg>
+          <span class="lcd-side">
+            <span class="lcd-ampm" aria-hidden="true"><span id="lcd-am">AM</span><span id="lcd-pm">PM</span></span>
+            <label class="sr-only" for="tz-select">Show the time in</label>
+            <select class="lcd-place" id="tz-select">
+              <option value="Europe/Helsinki" selected>Finland</option>
+              <option value="local">Your time</option>
+              <option value="Africa/Douala">Cameroon</option>
+              <option value="Europe/London">United Kingdom</option>
+              <option value="Europe/Berlin">Germany</option>
+              <option value="Europe/Stockholm">Sweden</option>
+              <option value="America/New_York">New York</option>
+              <option value="America/Los_Angeles">California</option>
+              <option value="Asia/Kolkata">India</option>
+              <option value="Asia/Tokyo">Japan</option>
+              <option value="Australia/Sydney">Sydney</option>
+            </select>
+          </span>
+        </div>
+        <button class="icon-btn" id="theme-btn" type="button" title="Switch light or dark mode">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <span class="theme-label"></span><span class="sr-only theme-sr">Switch to dark mode</span>
+        </button>
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-list">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          Menu
+        </button>
+      </div>
+      <ul id="nav-list">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="hero" id="top">
+    <div class="wrap">
+      <div class="intro">
+        <div>
+          <!-- EDIT: change the start date if needed -->
+          <p class="available">Available for full-time work from January 2027</p>
+          <p class="hello">Hello,</p>
+          <h1 id="headline"><span class="sr-only">I'm Mokete, a junior software developer based in Finland. I build backend services in Java and like turning complicated ideas into simple, working tools.</span><span class="type" aria-hidden="true"><span class="typed">I'm Mokete, a junior software developer based in Finland. I build backend services in Java and like turning complicated ideas into simple, working tools.</span><span class="caret"></span><span class="rest"></span></span></h1>
+          <div class="actions">
+            <!-- EDIT: upload your CV as cv.pdf to the same repository -->
+            <a class="btn primary cv-link" href="cv.pdf" download="Mokete-Merswil-Akama-CV.pdf">Download CV <span class="sr-only">(PDF)</span></a>
+            <a class="btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=moketemerswil01@gmail.com" target="_blank" rel="noopener">Email <span class="sr-only">(opens Gmail in a new tab)</span></a>
+            <a class="btn" href="https://www.linkedin.com/in/mokete-merswil-akama-0813772b8" target="_blank" rel="noopener">LinkedIn <span class="sr-only">(opens in a new tab)</span></a>
+            <a class="btn" href="https://github.com/merswil" target="_blank" rel="noopener">GitHub <span class="sr-only">(opens in a new tab)</span></a>
+          </div>
+        </div>
+        <!-- Photo: upload merswil.jpg to the same repository as this file -->
+        <div class="photo-wrap">
+          <svg class="orbit" viewBox="0 0 200 200" aria-hidden="true">
+            <circle class="ring outer" cx="100" cy="100" r="97"/>
+            <g class="spin">
+              <circle class="ring dashed" cx="100" cy="100" r="88"/>
+              <line class="spoke" x1="100" y1="12" x2="100" y2="30"/>
+              <line class="spoke" x1="176.2" y1="144" x2="160.6" y2="135"/>
+              <line class="spoke" x1="23.8" y1="144" x2="39.4" y2="135"/>
+              <circle class="node" cx="100" cy="12" r="4"/>
+              <circle class="node" cx="176.2" cy="144" r="4"/>
+              <circle class="node" cx="23.8" cy="144" r="4"/>
+            </g>
+          </svg>
+          <img class="photo" id="photo" src="merswil.jpg" alt="Photo of Mokete Merswil Akama" width="520" height="520" decoding="async">
+          <span class="chip chip-a" aria-hidden="true"><i></i>Open to work</span>
+          <span class="chip chip-b" aria-hidden="true">Java and backend</span>
+          <span class="chip chip-c" aria-hidden="true">Based in Finland</span>
+        </div>
+      </div>
+      <dl class="facts" aria-label="At a glance">
+        <div><dt>Degree</dt><dd>BSc Computer Science, UEF</dd></div>
+        <div><dt>Graduating</dt><dd>December 2026</dd></div>
+        <div><dt>Location</dt><dd>Finland, open to remote</dd></div>
+        <div><dt>Languages spoken</dt><dd>English, Finnish, French</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <section id="about" class="after-hero" aria-labelledby="about-h">
+    <div class="wrap">
+      <h2 id="about-h">About</h2>
+      <div class="about">
+        <p>I'm finishing a bachelor's degree in Computer Science at the University of Eastern Finland. My coursework covers data structures and algorithms, and distributed and concurrent systems, with most of the practical work in Java.</p>
+        <p>My first degree is in mechanical engineering, which taught me to work from requirements, plan for failure, and test before I trust. I learn by building complete projects and putting them online, and I'm now looking for a junior role where I can work on backend services with an experienced team.</p>
+      </div>
+      <div class="stack-strip">
+        <p id="tools-h">Tools I work with</p>
+        <ul class="sr-only" aria-labelledby="tools-h">
+          <li>Java</li><li>Spring Boot</li><li>JavaScript</li><li>TypeScript</li><li>Python</li><li>Git</li><li>GitHub</li><li>IntelliJ IDEA</li>
+        </ul>
+        <div class="ticker" aria-hidden="true"><div class="track">
+          <span>Java</span><span>Spring Boot</span><span>JavaScript</span><span>TypeScript</span><span>Python</span><span>Git</span><span>GitHub</span><span>IntelliJ IDEA</span>
+          <span class="dup">Java</span><span class="dup">Spring Boot</span><span class="dup">JavaScript</span><span class="dup">TypeScript</span><span class="dup">Python</span><span class="dup">Git</span><span class="dup">GitHub</span><span class="dup">IntelliJ IDEA</span>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="approach" class="alt" aria-labelledby="approach-h">
+    <div class="wrap">
+      <div class="approach-head">
+        <div>
+          <h2 id="approach-h">How I work</h2>
+          <p class="intro-text">The engineering habits I bring from my first degree to every piece of software.</p>
+        </div>
+        <svg class="gears" id="gears" viewBox="0 0 250 140" aria-hidden="true">
+          <g class="g1"><path fill-rule="evenodd"/></g>
+          <g class="g2"><path fill-rule="evenodd"/></g>
+          <g class="g3"><path fill-rule="evenodd"/></g>
+        </svg>
+      </div>
+      <ol class="steps">
+        <li><h3>Understand</h3><p>Start from the requirements: what the software must do, for whom, and what could go wrong.</p></li>
+        <li><h3>Build</h3><p>Work in small steps that each run, so there is always a working version to show.</p></li>
+        <li><h3>Test</h3><p>Check results instead of assuming them, and plan for failure before it happens.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="projects" aria-labelledby="projects-h">
+    <div class="wrap">
+      <h2 id="projects-h">Projects</h2>
+      <p class="intro-text">Public projects I designed, built and published myself: a study lab and four free online courses. Choose one to see what it does, with a live site and its source code.</p>
+      <div class="tabs" role="tablist" aria-label="Projects">
+        <button class="tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true" type="button">DSA II Visualization Lab</button>
+        <button class="tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" type="button" tabindex="-1">JavaZero</button>
+        <button class="tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" type="button" tabindex="-1">Python: Zero to Pro</button>
+        <button class="tab" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" type="button" tabindex="-1">TypeScript: Zero to Pro</button>
+        <button class="tab" role="tab" id="tab-5" aria-controls="panel-5" aria-selected="false" type="button" tabindex="-1">CyberZero</button>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="panel-1" aria-labelledby="tab-1" tabindex="0">
+        <article class="project" aria-labelledby="p1">
+          <p class="kind">Interactive learning platform</p>
+          <h3 id="p1">DSA II Visualization Lab</h3>
+          <p>An interactive study site for the Data Structures and Algorithms II course at the University of Eastern Finland. Each topic is one page with theory, a runnable Java program, exercises and a quiz.</p>
+          <ul class="points">
+            <li>Java programs that run in the browser, in editors with line numbers, syntax colouring and auto-complete.</li>
+            <li>Graph algorithms written against the course's own Java library, so the code matches what is taught.</li>
+            <li>Running-time cost of each algorithm explained in big-O notation.</li>
+          </ul>
+          <h4 class="sr-only">Built with</h4>
+          <ul class="tech"><li>Java</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>GitHub Pages</li></ul>
+          <div class="links">
+            <!-- EDIT: check this live link works -->
+            <a class="btn" href="https://merswil.github.io/data-structures-and-algorithms-in-java/" target="_blank" rel="noopener">Live site<span class="sr-only">: DSA II Visualization Lab (opens in a new tab)</span></a>
+            <a class="btn" href="https://github.com/merswil/data-structures-and-algorithms-in-java" target="_blank" rel="noopener">Source code<span class="sr-only">: DSA II Visualization Lab (opens in a new tab)</span></a>
+          </div>
+        </article>
+          <figure class="preview" aria-label="Simplified picture of the DSA II Visualization Lab">
+            <div class="window-bar"><i></i><i></i><i></i><span>DSA II Visualization Lab</span></div>
+            <div class="pv pv-dsa" aria-hidden="true">
+              <ul class="pv-side bi" style="--i:0"><li>Sorting</li><li>Trees</li><li class="on">Graphs</li><li>Hashing</li></ul>
+              <div class="pv-main">
+                <p class="pv-title bi" style="--i:1">Graphs: finding the shortest route</p>
+                <svg class="pv-graph bi" style="--i:2" viewBox="0 0 220 110">
+                  <g class="edges"><line x1="30" y1="55" x2="85" y2="22"/><line x1="30" y1="55" x2="85" y2="88"/><line x1="85" y1="22" x2="145" y2="22"/><line x1="85" y1="88" x2="145" y2="88"/><line x1="145" y1="22" x2="195" y2="55"/><line x1="145" y1="88" x2="195" y2="55"/><line x1="85" y1="22" x2="85" y2="88"/></g>
+                  <g class="path"><line x1="30" y1="55" x2="85" y2="22"/><line x1="85" y1="22" x2="145" y2="22"/><line x1="145" y1="22" x2="195" y2="55"/></g>
+                  <g class="nodes"><circle class="hit" cx="30" cy="55" r="11"/><circle class="hit" cx="85" cy="22" r="11"/><circle cx="85" cy="88" r="11"/><circle class="hit" cx="145" cy="22" r="11"/><circle cx="145" cy="88" r="11"/><circle class="hit" cx="195" cy="55" r="11"/></g>
+                  <g class="labels"><text x="30" y="59">A</text><text x="85" y="26">B</text><text x="85" y="92">C</text><text x="145" y="26">D</text><text x="145" y="92">E</text><text x="195" y="59">F</text></g>
+                </svg>
+                <div class="pv-btns bi" style="--i:3"><span class="pv-btn primary">Run program</span><span class="pv-btn">Exercises</span><span class="pv-btn">Quiz</span></div>
+              </div>
+            </div>
+            <figcaption>Simplified picture: each topic has an explanation, a program to run, exercises and a quiz.</figcaption>
+          </figure>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" tabindex="0" hidden>
+        <article class="project" aria-labelledby="p2">
+          <p class="kind">Online course</p>
+          <h3 id="p2">JavaZero: Java from zero to backend</h3>
+          <p>A free online course that takes a complete beginner to writing backend Java.</p>
+          <ul class="points">
+            <li>Structured modules from the basics up to backend topics.</li>
+            <li>About 20 practical exercises per module.</li>
+            <li>An in-browser code editor, so learners can start without installing anything.</li>
+          </ul>
+          <h4 class="sr-only">Built with</h4>
+          <ul class="tech"><li>Java</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>GitHub Pages</li></ul>
+          <div class="links">
+            <!-- EDIT: check this live link works -->
+            <a class="btn" href="https://merswil.github.io/javazero/" target="_blank" rel="noopener">Live site<span class="sr-only">: JavaZero (opens in a new tab)</span></a>
+            <a class="btn" href="https://github.com/merswil/javazero" target="_blank" rel="noopener">Source code<span class="sr-only">: JavaZero (opens in a new tab)</span></a>
+          </div>
+        </article>
+          <figure class="preview" aria-label="Simplified picture of the JavaZero course">
+            <div class="window-bar"><i></i><i></i><i></i><span>JavaZero</span></div>
+            <div class="pv pv-jz" aria-hidden="true">
+              <p class="pv-title bi" style="--i:0">Module 1: Java basics</p>
+              <div class="pv-progress bi" style="--i:1"><span>Exercise 3 of 20</span><b><i style="width:15%"></i></b></div>
+              <ul class="pv-list bi" style="--i:2">
+                <li class="done">Print a greeting</li>
+                <li class="done">Add two numbers</li>
+                <li class="now">Repeat with a loop</li>
+              </ul>
+              <p class="pv-result bi" style="--i:3">Correct! Well done.</p>
+              <div class="pv-btns bi" style="--i:4"><span class="pv-btn primary">Next exercise</span></div>
+            </div>
+            <figcaption>Simplified picture: learners work through short exercises and get instant feedback.</figcaption>
+          </figure>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" tabindex="0" hidden>
+        <article class="project" aria-labelledby="p3">
+          <p class="kind">Online course</p>
+          <h3 id="p3">Python: Zero to Pro</h3>
+          <p>A free online course that takes learners from the basics of Python to advanced topics.</p>
+          <ul class="points">
+            <li>Lessons that build step by step, from first programs to advanced topics.</li>
+            <li>Interactive code editors, so learners practise in the browser.</li>
+            <li>Many exercises to check understanding along the way.</li>
+          </ul>
+          <h4 class="sr-only">Built with</h4>
+          <ul class="tech"><li>Python</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>GitHub Pages</li></ul>
+          <div class="links">
+            <!-- EDIT: check this live link works -->
+            <a class="btn" href="https://merswil.github.io/python-zero-to-pro/" target="_blank" rel="noopener">Live site<span class="sr-only">: Python: Zero to Pro (opens in a new tab)</span></a>
+            <a class="btn" href="https://github.com/merswil/python-zero-to-pro" target="_blank" rel="noopener">Source code<span class="sr-only">: Python: Zero to Pro (opens in a new tab)</span></a>
+          </div>
+        </article>
+          <figure class="preview" aria-label="Simplified picture of the Python: Zero to Pro course">
+            <div class="window-bar"><i></i><i></i><i></i><span>Python: Zero to Pro</span></div>
+            <div class="pv pv-py" aria-hidden="true">
+              <p class="pv-title bi" style="--i:0">Choose a lesson</p>
+              <ul class="pv-grid bi" style="--i:1">
+                <li class="done">Variables</li><li class="done">Loops</li><li class="now">Functions</li><li>Classes</li>
+              </ul>
+              <div class="pv-quiz bi" style="--i:2">
+                <p>Quick check: which keyword creates a function?</p>
+                <ul><li>loop</li><li class="ok">def</li><li>make</li></ul>
+              </div>
+              <p class="pv-result bi" style="--i:3">Correct! On to the next lesson.</p>
+            </div>
+            <figcaption>Simplified picture: learners pick a lesson, practise, and check their understanding.</figcaption>
+          </figure>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" tabindex="0" hidden>
+        <article class="project" aria-labelledby="p4">
+          <p class="kind">Online course</p>
+          <h3 id="p4">TypeScript: Zero to Pro</h3>
+          <p>A free online course covering TypeScript from the basics to advanced topics.</p>
+          <ul class="points">
+            <li>Each topic broken down into a definition, an example and an exercise.</li>
+            <li>Clear explanations and code examples, with animations to show how things work.</li>
+            <li>Practice exercises with instant feedback.</li>
+          </ul>
+          <h4 class="sr-only">Built with</h4>
+          <ul class="tech"><li>TypeScript</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>GitHub Pages</li></ul>
+          <div class="links">
+            <!-- EDIT: check this live link works -->
+            <a class="btn" href="https://merswil.github.io/typescript-zero-to-pro/" target="_blank" rel="noopener">Live site<span class="sr-only">: TypeScript: Zero to Pro (opens in a new tab)</span></a>
+            <a class="btn" href="https://github.com/merswil/typescript-zero-to-pro" target="_blank" rel="noopener">Source code<span class="sr-only">: TypeScript: Zero to Pro (opens in a new tab)</span></a>
+          </div>
+        </article>
+          <figure class="preview" aria-label="Simplified picture of the TypeScript: Zero to Pro course">
+            <div class="window-bar"><i></i><i></i><i></i><span>TypeScript: Zero to Pro</span></div>
+            <div class="pv pv-ts" aria-hidden="true">
+              <p class="pv-title bi" style="--i:0">Lesson: Types</p>
+              <ol class="pv-steps bi" style="--i:1">
+                <li class="done"><b>1</b>Definition</li><li class="done"><b>2</b>Example</li><li class="now"><b>3</b>Exercise</li>
+              </ol>
+              <div class="pv-card bi" style="--i:2"><span class="pv-dot"></span><span class="pv-dot"></span><span class="pv-dot"></span><span class="pv-line"></span><span class="pv-line short"></span></div>
+              <p class="pv-result bi" style="--i:3">Check passed: everything has the right type.</p>
+              <div class="pv-btns bi" style="--i:4"><span class="pv-btn primary">Next step</span><span class="pv-btn">Show hint</span></div>
+            </div>
+            <figcaption>Simplified picture: each lesson moves from definition, to example, to exercise.</figcaption>
+          </figure>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="panel-5" aria-labelledby="tab-5" tabindex="0" hidden>
+        <article class="project" aria-labelledby="p5">
+          <p class="kind">Online course</p>
+          <h3 id="p5">CyberZero: practical cyber security</h3>
+          <p>A free, hands-on course in cyber security, built to be interactive rather than just read.</p>
+          <ul class="points">
+            <li>Practical, hands-on lessons rather than theory alone.</li>
+            <li>Interactive features and animations that let learners try ideas for themselves.</li>
+            <li>Published as a free website, open to anyone.</li>
+          </ul>
+          <h4 class="sr-only">Built with</h4>
+          <ul class="tech"><li>JavaScript</li><li>HTML</li><li>CSS</li><li>GitHub Pages</li></ul>
+          <div class="links">
+            <!-- EDIT: check this live link works -->
+            <a class="btn" href="https://merswil.github.io/cyberzero/" target="_blank" rel="noopener">Live site<span class="sr-only">: CyberZero (opens in a new tab)</span></a>
+            <a class="btn" href="https://github.com/merswil/cyberzero" target="_blank" rel="noopener">Source code<span class="sr-only">: CyberZero (opens in a new tab)</span></a>
+          </div>
+        </article>
+          <!-- EDIT: change the topic names in this picture to match CyberZero's real modules -->
+          <figure class="preview" aria-label="Simplified picture of the CyberZero course">
+            <div class="window-bar"><i></i><i></i><i></i><span>CyberZero</span></div>
+            <div class="pv pv-cy" aria-hidden="true">
+              <ul class="pv-side bi" style="--i:0"><li>Phishing</li><li class="on">Passwords</li><li>Networks</li><li>Web safety</li></ul>
+              <div class="pv-main">
+                <p class="pv-title bi" style="--i:1">Try it: how strong is this password?</p>
+                <div class="pv-field bi" style="--i:2">&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;</div>
+                <div class="pv-meter bi" style="--i:3"><i></i><i></i><i></i><i></i><span>Strong</span></div>
+                <ul class="pv-tips bi" style="--i:4"><li>12 or more characters</li><li>Mix of letters, numbers and symbols</li><li>Not used on other sites</li></ul>
+              </div>
+            </div>
+            <figcaption>Simplified picture: learners try things out, such as testing how strong a password is.</figcaption>
+          </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="alt" aria-labelledby="skills-h">
+    <div class="wrap">
+      <h2 id="skills-h">Skills</h2>
+      <p class="intro-text">What I use in my coursework and projects, and what I'm learning next. Hover over a card, or tap it, to see the skills.</p>
+      <!-- EDIT: adjust these lists to match your real level -->
+      <div class="skills">
+        <div class="skill flip" tabindex="0"><div class="flip-in"><div class="flip-front"><h3>Languages</h3><span class="flip-hint">5 skills</span></div><div class="flip-back"><ul><li>Java</li><li>JavaScript</li><li>TypeScript</li><li>Python</li><li>HTML and CSS</li></ul></div></div></div>
+        <div class="skill flip" tabindex="0"><div class="flip-in"><div class="flip-front"><h3>Backend</h3><span class="flip-hint">3 skills</span></div><div class="flip-back"><ul><li>Spring Boot</li><li>Unit testing</li><li>Database management</li></ul></div></div></div>
+        <div class="skill flip" tabindex="0"><div class="flip-in"><div class="flip-front"><h3>Computer science</h3><span class="flip-hint">4 skills</span></div><div class="flip-back"><ul><li>Data structures</li><li>Algorithms</li><li>Concurrency</li><li>Distributed systems</li></ul></div></div></div>
+        <div class="skill flip" tabindex="0"><div class="flip-in"><div class="flip-front"><h3>Tools</h3><span class="flip-hint">3 skills</span></div><div class="flip-back"><ul><li>Git and GitHub</li><li>IntelliJ IDEA</li><li>GitHub Pages</li></ul></div></div></div>
+        <div class="skill flip" tabindex="0"><div class="flip-in"><div class="flip-front"><h3>Currently learning</h3><span class="flip-hint">4 skills</span></div><div class="flip-back"><ul><li>PostgreSQL</li><li>Security</li><li>Docker</li><li>CI/CD</li></ul></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" aria-labelledby="edu-h">
+    <div class="wrap">
+      <h2 id="edu-h">Education</h2>
+      <p class="intro-text">Two engineering degrees: one in physical systems, one in software.</p>
+      <ul class="edu">
+        <!-- EDIT: add the start years -->
+        <li>
+          <span class="when">Graduating December 2026</span>
+          <h3>BSc Computer Science, University of Eastern Finland</h3>
+          <p>Data Structures and Algorithms, Distributed and Concurrent Systems, programming in Java.</p>
+        </li>
+        <li>
+          <span class="when">Cameroon</span>
+          <h3>BSc Mechanical Engineering, University of Buea</h3>
+          <p>Engineering design, mechanics and systems thinking.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact" class="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <div class="inner">
+        <div>
+          <h2 id="contact-h">Let's talk</h2>
+          <p>I'm looking for a junior software developer or backend developer role, or an internship, in Finland or remote.</p>
+          <p class="print-contact">moketemerswil01@gmail.com · linkedin.com/in/mokete-merswil-akama-0813772b8 · github.com/merswil · merswil.github.io/merswil</p>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=moketemerswil01@gmail.com" target="_blank" rel="noopener">Email <span class="sr-only">(opens Gmail in a new tab)</span></a>
+          <button class="btn" type="button" id="copy-email" data-email="moketemerswil01@gmail.com">Copy email address</button>
+          <a class="btn" href="https://www.linkedin.com/in/mokete-merswil-akama-0813772b8" target="_blank" rel="noopener">LinkedIn <span class="sr-only">(opens in a new tab)</span></a>
+          <a class="btn" href="https://github.com/merswil" target="_blank" rel="noopener">GitHub <span class="sr-only">(opens in a new tab)</span></a>
+          <a class="btn cv-link" href="cv.pdf" download="Mokete-Merswil-Akama-CV.pdf">Download CV <span class="sr-only">(PDF)</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<a class="to-top" id="to-top" href="#top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span class="sr-only">Back to top</span></a>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="wrap">
+  <footer>
+    <span>© <span id="y">2026</span> Mokete Merswil Akama</span>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#approach">How I work</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="https://www.linkedin.com/in/mokete-merswil-akama-0813772b8" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+      <li><a href="https://github.com/merswil" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
+      <li><a href="#top">Back to top</a></li>
+    </ul>
+  </footer>
+</div>
+<script>
+(function(){
+  var root=document.documentElement;
+  document.getElementById("y").textContent=new Date().getFullYear();
+
+  /* Message bar */
+  var toast=document.getElementById("toast"),toastTimer;
+  function say(msg){
+    toast.textContent=msg;toast.classList.add("show");
+    clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove("show")},3500);
+  }
+
+  /* Menu shadow and back-to-top button when scrolling */
+  var nb=document.querySelector(".navbar"),top=document.getElementById("to-top");
+  function onScroll(){
+    nb.classList.toggle("scrolled",window.scrollY>8);
+    top.classList.toggle("show",window.scrollY>window.innerHeight);
+  }
+  window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+  /* Light / dark switch, remembered for next visit */
+  var themeBtn=document.getElementById("theme-btn"),label=themeBtn.querySelector(".theme-sr");
+  function isDark(){
+    var t=root.getAttribute("data-theme");
+    return t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function paintBtn(){
+    var d=isDark();label.textContent=d?"Switch to light mode":"Switch to dark mode";
+  }
+  themeBtn.addEventListener("click",function(){
+    var next=isDark()?"light":"dark";root.setAttribute("data-theme",next);
+    try{localStorage.setItem("theme",next)}catch(e){}
+    paintBtn();
+  });
+  paintBtn();
+
+  /* Phone menu */
+  var menuBtn=document.getElementById("menu-btn"),list=document.getElementById("nav-list");
+  menuBtn.addEventListener("click",function(){
+    var open=list.classList.toggle("open");menuBtn.setAttribute("aria-expanded",String(open));
+  });
+  list.addEventListener("click",function(e){
+    if(e.target.tagName==="A"){list.classList.remove("open");menuBtn.setAttribute("aria-expanded","false")}
+  });
+
+  /* Highlight the section you are reading in the menu */
+  var links={};list.querySelectorAll("a").forEach(function(a){links[a.getAttribute("href").slice(1)]=a});
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          Object.keys(links).forEach(function(k){links[k].removeAttribute("aria-current")});
+          if(links[en.target.id])links[en.target.id].setAttribute("aria-current","true");
+        }
+      });
+    },{rootMargin:"-45% 0px -50% 0px"});
+    document.querySelectorAll("main section[id]").forEach(function(sec){io.observe(sec)});
+  }
+
+  /* Live clock: the current time in Finland, drawn as a digital LCD display.
+     Each digit has seven segments; unlit segments stay faintly visible, like a real LCD. */
+  var SEG={a:"2,0.5 18,0.5 14.5,5 5.5,5",b:"19.5,2 19.5,17.3 15,15.5 15,5.5",c:"19.5,18.7 19.5,34 15,30.5 15,20.5",
+           d:"5.5,31 14.5,31 18,35.5 2,35.5",e:"0.5,18.7 5,20.5 5,30.5 0.5,34",f:"0.5,2 5,5.5 5,15.5 0.5,17.3",
+           g:"1.8,18 5,15.8 15,15.8 18.2,18 15,20.2 5,20.2"};
+  var DIG={"0":"abcdef","1":"bc","2":"abged","3":"abgcd","4":"fgbc","5":"afgcd","6":"afgedc","7":"abc","8":"abcdefg","9":"abcdfg"," ":""};
+  var svg=document.getElementById("lcd-digits"),NS="http://www.w3.org/2000/svg",digits=[],dots=[];
+  /* hours, minutes (full size), then seconds (smaller, lined up with the bottom) */
+  [{x:0,k:1,y:0},{x:24,k:1,y:0},{x:56,k:1,y:0},{x:80,k:1,y:0},{x:108,k:.55,y:16},{x:121,k:.55,y:16}].forEach(function(pos,i){
+    var g=document.createElementNS(NS,"g");
+    g.setAttribute("transform","translate("+pos.x+","+pos.y+") scale("+pos.k+")");
+    if(i>3)g.setAttribute("class","sec");
+    var segs={};
+    Object.keys(SEG).forEach(function(k){
+      var pl=document.createElementNS(NS,"polygon");pl.setAttribute("points",SEG[k]);pl.setAttribute("class","seg");
+      g.appendChild(pl);segs[k]=pl;
+    });
+    svg.appendChild(g);digits.push(segs);
+  });
+  [11,25].forEach(function(y){
+    var c=document.createElementNS(NS,"circle");c.setAttribute("cx","50");c.setAttribute("cy",y);c.setAttribute("r","2.8");c.setAttribute("class","dot");
+    svg.appendChild(c);dots.push(c);
+  });
+  var am=document.getElementById("lcd-am"),pm=document.getElementById("lcd-pm"),
+      sr=document.getElementById("clock-sr");
+  var tzSelect=document.getElementById("tz-select");
+  function zoneValue(){return tzSelect.value==="local"?undefined:tzSelect.value}
+  function zoneName(){return tzSelect.options[tzSelect.selectedIndex].text}
+  function partsNow(zone){
+    var now=new Date();
+    if(arguments.length===0)zone=zoneValue();
+    try{
+      var f=new Intl.DateTimeFormat("en-GB",{timeZone:zone,hour:"numeric",minute:"2-digit",second:"2-digit",hour12:false,timeZoneName:"short"}).formatToParts(now);
+      var o={};f.forEach(function(p){o[p.type]=p.value});
+      return {h:parseInt(o.hour,10)%24,m:o.minute,s:parseInt(o.second,10),tz:o.timeZoneName||""};
+    }catch(e){return {h:now.getHours(),m:("0"+now.getMinutes()).slice(-2),s:now.getSeconds(),tz:""}}
+  }
+  var lastLabel="";
+  function tick(){
+    var t=partsNow(),h12=t.h%12||12,isPM=t.h>=12;
+    var sec=("0"+t.s).slice(-2);
+    var txt=(h12<10?" ":"")+h12+t.m+sec;
+    svg.setAttribute("viewBox",h12<10?"22 0 112 36":"0 0 134 36");  /* no empty gap before a one-digit hour */
+    for(var i=0;i<6;i++){
+      var on=DIG[txt[i]];
+      Object.keys(digits[i]).forEach(function(k){digits[i][k].classList.toggle("on",on.indexOf(k)>-1)});
+    }
+    dots.forEach(function(d){d.classList.toggle("off",t.s%2===1)});  /* the colon blinks every second */
+    am.classList.toggle("on",!isPM);pm.classList.toggle("on",isPM);
+    var label=h12+":"+t.m+" "+(isPM?"PM":"AM");
+    var where=tzSelect.value==="Europe/Helsinki"?"My local time in Finland: ":(tzSelect.value==="local"?"Your time: ":"Time in "+zoneName()+": ");
+    if(where+label!==lastLabel){sr.textContent=where+label;lastLabel=where+label}
+  }
+  /* Tooltip: compare the shown time with Finland (or, for Finland, with the visitor) */
+  var lcdBox=document.getElementById("lcd");
+  function minutesOf(t){return t.h*60+parseInt(t.m,10)}
+  function diffText(d,a,b){
+    if(d>720)d-=1440;if(d<-720)d+=1440;
+    if(d===0)return a+" has the same time as "+b;
+    var hrs=Math.round(Math.abs(d)/30)/2;
+    return a+" is "+hrs+(hrs===1?" hour ":" hours ")+(d>0?"ahead of ":"behind ")+b;
+  }
+  function describeOffset(){
+    var fin=partsNow("Europe/Helsinki"),now=new Date(),here={h:now.getHours(),m:String(now.getMinutes())};
+    if(tzSelect.value==="Europe/Helsinki"){
+      lcdBox.title="My local time in Finland"+(fin.tz?" ("+fin.tz+")":"")+". "+diffText(minutesOf(fin)-minutesOf(here),"Finland","you")+".";
+    }else{
+      var other=tzSelect.value==="local"?here:partsNow(tzSelect.value);
+      lcdBox.title="Showing the time "+(tzSelect.value==="local"?"where you are":"in "+zoneName())+". "+diffText(minutesOf(fin)-minutesOf(other),"Finland",tzSelect.value==="local"?"you":zoneName())+".";
+    }
+  }
+  tzSelect.addEventListener("change",function(){lastLabel="";tick();describeOffset()});
+  describeOffset();setInterval(describeOffset,60000);
+
+  tick();setInterval(tick,1000);
+
+  /* Project tabs: click, or use the arrow keys, Home and End */
+  var tabs=[].slice.call(document.querySelectorAll('[role="tab"]'));
+  function selectTab(t,focus){
+    tabs.forEach(function(x){
+      var on=x===t;x.setAttribute("aria-selected",String(on));x.tabIndex=on?0:-1;
+      var pnl=document.getElementById(x.getAttribute("aria-controls"));pnl.hidden=!on;
+      if(on){pnl.classList.remove("enter");void pnl.offsetWidth;pnl.classList.add("enter")}
+    });
+    if(focus)t.focus();
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener("click",function(){selectTab(t)});
+    t.addEventListener("keydown",function(e){
+      var j=null;
+      if(e.key==="ArrowRight")j=(i+1)%tabs.length;
+      else if(e.key==="ArrowLeft")j=(i-1+tabs.length)%tabs.length;
+      else if(e.key==="Home")j=0;else if(e.key==="End")j=tabs.length-1;
+      if(j!==null){e.preventDefault();selectTab(tabs[j],true)}
+    });
+  });
+
+  /* Photo placeholder: if merswil.jpg is missing or fails to load, show initials instead of a broken image */
+  var photo=document.getElementById("photo");
+  var placeholder="data:image/svg+xml;utf8,"+encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">'+
+    '<rect width="400" height="400" fill="#C9D3E0"/>'+
+    '<circle cx="200" cy="200" r="120" fill="#E1E8F1"/>'+
+    '<text x="200" y="232" text-anchor="middle" font-family="Georgia,serif" font-size="96" fill="#2F4A78">MM</text>'+
+    '</svg>');
+  function usePlaceholder(){if(photo.src.indexOf("data:")!==0)photo.src=placeholder}
+  photo.addEventListener("error",usePlaceholder);
+  if(photo.complete&&photo.naturalWidth===0)usePlaceholder();
+
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Sections fade in as you scroll (and their heading lines draw) */
+  var secs=[].slice.call(document.querySelectorAll("main section"));
+  function showSection(sec){
+    sec.classList.add("in");
+    if(sec.id==="projects"){var p=sec.querySelector(".tabpanel:not([hidden])");if(p&&!p.classList.contains("enter"))p.classList.add("enter")}
+  }
+  if(!reduced&&"IntersectionObserver" in window){
+    var ro=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){showSection(e.target);ro.unobserve(e.target)}});
+    },{rootMargin:"0px 0px -12% 0px",threshold:0.05});
+    secs.forEach(function(sec){sec.classList.add("reveal");ro.observe(sec)});
+  }else{secs.forEach(showSection)}
+
+  /* Headline types itself out once */
+  var typed=document.querySelector(".typed"),rest=document.querySelector(".rest"),typeBox=document.querySelector(".type");
+  if(!reduced&&typed){
+    var full=typed.textContent,n=0;
+    typed.textContent="";rest.textContent=full;typeBox.classList.add("typing");
+    setTimeout(function step(){
+      n+=1;typed.textContent=full.slice(0,n);rest.textContent=full.slice(n);
+      if(n<full.length)setTimeout(step,full[n-1]===","||full[n-1]==="."?140:24);
+      else setTimeout(function(){typeBox.classList.remove("typing")},1800);
+    },650);
+  }
+
+  /* Photo tilts gently towards the mouse */
+  if(!reduced&&window.matchMedia("(hover: hover) and (pointer: fine)").matches){
+    photo.addEventListener("animationend",function(){photo.style.animation="none"});
+    photo.addEventListener("mousemove",function(e){
+      var r=photo.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      photo.classList.add("tilt");
+      photo.style.transform="perspective(900px) rotateY("+(x*10).toFixed(2)+"deg) rotateX("+(-y*10).toFixed(2)+"deg) scale(1.02)";
+    });
+    photo.addEventListener("mouseleave",function(){photo.style.transform=""});
+  }
+
+
+  /* 3. Living network: drifting dots that connect, with a "shortest route" lighting up now and then */
+  (function(){
+    var cv=document.getElementById("net");if(!cv||!cv.getContext)return;
+    var cx=cv.getContext("2d"),pts=[],W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2),rgb="47,74,120",lit=[],litT=0,running=false,visible=true;
+    function readColour(){
+      var c=getComputedStyle(root).getPropertyValue("--accent").trim();
+      var m=c.match(/^#([0-9a-f]{6})$/i);if(m){var v=parseInt(m[1],16);rgb=((v>>16)&255)+","+((v>>8)&255)+","+(v&255)}
+    }
+    function size(){
+      W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+      var want=Math.round(Math.min(80,Math.max(26,W*H/20000)));
+      while(pts.length<want)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3});
+      pts.length=want;
+    }
+    function pickPath(){
+      lit=[];var a=pts[Math.floor(Math.random()*pts.length)];lit.push(a);
+      for(var k=0;k<4;k++){var best=null,bd=1e9;pts.forEach(function(p){if(lit.indexOf(p)>-1)return;var d=Math.hypot(p.x-a.x,p.y-a.y);if(d<bd&&d>30){bd=d;best=p}});if(best){lit.push(best);a=best}}
+      litT=0;
+    }
+    function draw(){
+      cx.clearRect(0,0,W,H);
+      var R=Math.min(150,Math.max(100,W/10));
+      for(var a=0;a<pts.length;a++)for(var b=a+1;b<pts.length;b++){
+        var d=Math.hypot(pts[a].x-pts[b].x,pts[a].y-pts[b].y);
+        if(d<R){cx.strokeStyle="rgba("+rgb+","+(0.17*(1-d/R)).toFixed(3)+")";cx.lineWidth=1;cx.beginPath();cx.moveTo(pts[a].x,pts[a].y);cx.lineTo(pts[b].x,pts[b].y);cx.stroke()}
+      }
+      var shown=Math.min(lit.length-1,Math.floor(litT/20)),fade=litT>190?Math.max(0,1-(litT-190)/40):1;
+      if(lit.length>1&&shown>0){cx.strokeStyle="rgba("+rgb+","+(0.5*fade).toFixed(3)+")";cx.lineWidth=2.5;cx.beginPath();
+        for(var j=0;j<=shown;j++){var q=lit[j];j?cx.lineTo(q.x,q.y):cx.moveTo(q.x,q.y)}cx.stroke()}
+      pts.forEach(function(p){var i=lit.indexOf(p),on=i>-1&&i<=shown;
+        cx.fillStyle="rgba("+rgb+","+(on?(0.7*fade+0.28*(1-fade)):0.28).toFixed(3)+")";cx.beginPath();cx.arc(p.x,p.y,on?4.5:2.6,0,7);cx.fill()});
+    }
+    function step(){
+      if(!running)return;
+      pts.forEach(function(p){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1});
+      litT++;if(litT>230)pickPath();
+      draw();requestAnimationFrame(step);
+    }
+    function start(){if(!running&&!reduced&&visible&&!document.hidden){running=true;requestAnimationFrame(step)}}
+    function stop(){running=false}
+    readColour();size();pickPath();litT=reduced?120:0;draw();
+    addEventListener("resize",function(){size();draw()});
+    new MutationObserver(function(){readColour();draw()}).observe(root,{attributes:true,attributeFilter:["data-theme"]});
+    if("IntersectionObserver" in window)new IntersectionObserver(function(es){visible=es[0].isIntersecting;visible?start():stop()}).observe(cv);
+    document.addEventListener("visibilitychange",function(){document.hidden?stop():start()});
+    start();
+  })();
+
+  /* 4. Gears: draw three gear shapes */
+  (function(){
+    function gear(cxp,cyp,r,teeth){
+      var d="",tw=Math.PI/teeth,ri=r-7;
+      for(var t=0;t<teeth;t++){
+        var a=t*2*tw;
+        [[ri,a],[r,a+tw*.25],[r,a+tw*.95],[ri,a+tw*1.2]].forEach(function(v,i){
+          d+=(t===0&&i===0?"M":"L")+(cxp+v[0]*Math.cos(v[1])).toFixed(1)+" "+(cyp+v[0]*Math.sin(v[1])).toFixed(1)+" ";
+        });
+      }
+      var h=r*.32;
+      return d+"Z M"+(cxp+h)+" "+cyp+" A"+h+" "+h+" 0 1 0 "+(cxp-h)+" "+cyp+" A"+h+" "+h+" 0 1 0 "+(cxp+h)+" "+cyp+" Z";
+    }
+    var g=document.querySelectorAll("#gears path");if(g.length!==3)return;
+    g[0].setAttribute("d",gear(70,80,48,12));g[1].setAttribute("d",gear(154,80,33,8));g[2].setAttribute("d",gear(206,38,24,6));
+    document.querySelector("#gears .g2").setAttribute("transform","rotate(11 154 80)");
+  })();
+
+  /* 11. Flip cards: tap or Enter/Space flips them (hover and keyboard focus flip them too) */
+  document.querySelectorAll(".skill.flip").forEach(function(c){
+    c.addEventListener("click",function(){c.classList.toggle("on")});
+    c.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();c.classList.toggle("on")}});
+  });
+
+  /* Copy email address */
+  var copyBtn=document.getElementById("copy-email");
+  copyBtn.addEventListener("click",function(){
+    var email=copyBtn.getAttribute("data-email");
+    function done(){say("Email address copied: "+email)}
+    if(navigator.clipboard&&window.isSecureContext){
+      navigator.clipboard.writeText(email).then(done,function(){say("My email address is "+email)});
+    }else{say("My email address is "+email)}
+  });
+
+  /* CV download: if the CV file isn't on the site yet, say so instead of showing an error page */
+  if(location.protocol.indexOf("http")===0){
+    fetch("cv.pdf",{method:"HEAD"}).then(function(r){
+      if(!r.ok)markCvMissing();
+    }).catch(function(){});
+  }
+  function markCvMissing(){
+    document.querySelectorAll(".cv-link").forEach(function(a){
+      a.addEventListener("click",function(e){
+        e.preventDefault();
+        say("The CV isn't uploaded yet. Please contact me by email or LinkedIn.");
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
